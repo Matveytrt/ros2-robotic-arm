@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульт роборуки</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="control.mjs"></script>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Пульт роборуки</h1><p id="status" role="status">Подключи ESP32 по USB</p></div>
+  <button id="connect" class="primary">Подключить ESP32</button>
+</header>
+<div id="motion-mode" class="mode" aria-label="Положения руки">
+  <button id="work-pose" data-command="H">Рабочая поза · удерживать</button>
+  <button id="home-pose" type="button">Сброс до 1500 мкс</button>
+</div>
+<div class="speed-control">
+  <label for="motion-speed">Скорость движения</label>
+  <input id="motion-speed" type="range" min="10" max="100" step="5" value="100">
+  <output id="motion-speed-value" for="motion-speed">100%</output>
+</div>
+<section class="sticks" aria-label="Управление рукой">
+  <article class="stick">
+    <h2>Движение</h2>
+    <div class="pad" aria-label="WASD">
+      <button class="up" data-key="KeyW" aria-label="Выше, W">W</button>
+      <button class="left" data-key="KeyA" aria-label="Ближе, A">A</button>
+      <button class="down" data-key="KeyS" aria-label="Ниже, S">S</button>
+      <button class="right" data-key="KeyD" aria-label="Дальше, D">D</button>
+    </div>
+    <p>W/S — плечо · A/D — локоть</p>
+  </article>
+</section>
+<section class="panel grip" aria-label="Поворот основания">
+  <div><h2>Основание J1</h2><p id="base-state">Обмотки отключены</p></div>
+  <div class="actions">
+    <button data-key="KeyZ"><kbd>Z</kbd> Влево</button>
+    <button data-key="KeyH"><kbd>H</kbd> Вправо</button>
+  </div>
+</section>
+<section class="panel grip" aria-label="Вращение клешни">
+  <div><h2>Вращение клешни J5</h2><p>Вокруг оси захвата</p></div>
+  <div class="actions">
+    <button data-key="ArrowLeft" aria-label="Вращать клешню влево">←</button>
+    <button data-key="ArrowRight" aria-label="Вращать клешню вправо">→</button>
+  </div>
+</section>
+<section class="panel grip" aria-label="Точная подстройка кисти">
+  <div><h2>Кисть J4</h2><p>Точный наклон</p></div>
+  <div class="actions">
+    <button data-key="ArrowUp" aria-label="Наклонить кисть вверх">↑</button>
+    <button data-key="ArrowDown" aria-label="Наклонить кисть вниз">↓</button>
+  </div>
+</section>
+<section class="panel grip" aria-label="Захват">
+  <div><h2>Захват</h2><p id="grip-state">Без сигнала</p></div>
+  <div class="actions">
+    <button id="grip-attach" data-attach="6">Включить</button>
+    <button data-key="KeyQ"><kbd>Q</kbd> Открыть</button>
+    <button data-key="KeyE"><kbd>E</kbd> Закрыть</button>
+  </div>
+</section>
+<p id="motion-status" role="status"></p>
+<div class="footer">
+  <button class="stop" id="stop"><kbd>Esc</kbd> Стоп</button>
+</div>
+<details class="panel">
+  <summary>Суставы</summary>
+  <div id="joint-controls"></div>
+  <label class="grip-option"><input id="invert-grip" type="checkbox" checked> Инверсия захвата</label>
+</details>
+</main>
+</body>
+</html>

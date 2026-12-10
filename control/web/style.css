@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  font: 16px system-ui, sans-serif;
+  color: #ebf1f7;
+  background: #111820;
+  --panel: #1a2531;
+  --line: #334557;
+  --muted: #a7b9ca;
+  --blue: #a5e5f2;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+main { max-width: 760px; margin: auto; padding: 32px 22px }
+header, .grip, .footer, .actions, .joint-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+header { margin-bottom: 20px }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(24px, 5vw, 36px); letter-spacing: -.035em }
+h2 { font-size: 17px }
+p { color: var(--muted); line-height: 1.45 }
+header p, article p { margin-top: 6px }
+.sticks { margin-bottom: 14px }
+.panel, .stick { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 17px }
+.stick { text-align: center; --key-color: var(--blue) }
+.pad {
+  display: grid;
+  grid-template-areas: ". up ." "left down right";
+  grid-template-columns: repeat(3, clamp(34px, 8vw, 52px)); gap: 5px;
+  justify-content: center; margin: 14px 0 10px;
+}
+.pad button { font-size: 21px; min-height: 48px; padding: 4px; color: var(--key-color) }
+.up { grid-area: up } .down { grid-area: down } .left { grid-area: left } .right { grid-area: right }
+button, input[type=number] {
+  background: #263545; border: 1px solid #405469; border-radius: 9px;
+  color: inherit; font: inherit; padding: 8px 11px;
+}
+button { cursor: pointer; touch-action: none }
+button:hover:not(:disabled), button.pressed { border-color: var(--key-color, var(--blue)); background: #354c61 }
+button:disabled { opacity: .43; cursor: default }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
+.primary { background: #b6e4ef; border-color: #b6e4ef; color: #10232c; font-weight: 650 }
+.primary:hover:not(:disabled) { color: white }
+.stop { background: #663b47; border-color: #9c6271 }
+kbd { font: .85em ui-monospace, monospace; color: var(--muted); margin-right: 4px }
+.grip p { margin-top: 3px }
+.grip + .grip { margin-top: 12px }
+.footer { justify-content: flex-end; margin-bottom: 14px }
+#motion-status { min-height: 2.5em; padding: 8px 0 4px }
+summary { cursor: pointer; font-weight: 600 }
+.joint-row { padding: 7px 0; border-bottom: 1px solid var(--line) }
+.joint-row:first-child { margin-top: 8px }
+@media (max-width: 440px) {
+  main { padding: 18px 10px }
+  .stick { padding: 10px 4px }
+  .stick p { font-size: 12px }
+}
+
+.mode { display: flex; gap: 6px; margin-bottom: 12px }
+.mode button[aria-pressed=true] { border-color: var(--blue); color: var(--blue) }
+
+.speed-control { display: grid; grid-template-columns: auto minmax(75px, 1fr) 4ch; align-items: center; gap: 12px; margin: 4px 0 14px }
+.speed-control input { width: 100%; accent-color: var(--blue) }
+.speed-control output { text-align: right; font-variant-numeric: tabular-nums }
+
+.grip-option { display: inline-block; margin-top: 12px }
